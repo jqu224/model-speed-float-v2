@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模速第三空间 · 房间复原</title><link rel="stylesheet" href="review.css"></head>
+<body><header><div class="identity"><span class="mark" aria-hidden="true">◈</span><h1>模速第三空间</h1></div><span class="sub">房间复原工作台</span><button id="replay" hidden>入场漫游</button><a class="jump" href="#atlas">照片索引 ↘</a></header>
+<main><section class="bench" aria-label="模型与照片对照"><div class="viewer">
+<div class="bar"><div class="modes"><button id="mode3" aria-pressed="true">45° 模型</button><button id="mode2" aria-pressed="false">平面图</button></div><label id="ceiling-control" for="ceiling"><input type="checkbox" id="ceiling" checked> 显示吊顶</label><button id="reset">复位</button></div>
+<div id="viewport"><div id="three" tabindex="0" role="region" aria-label="可旋转的房间模型，方向键旋转，滚轮缩放"></div><div id="plan" hidden></div></div>
+<div class="foot"><span id="hint">拖动旋转 · 滚轮缩放 · 点选物件</span><div id="zooms"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button></div></div></div>
+<aside><div class="aside-title"><h2>照片对照</h2><span id="photo-id"></span></div>
+<button id="open-photo" aria-label="放大当前照片"><img id="main-photo" src="photos/P27.jpg" alt="造物柜台与舞台"><span>放大 ↗</span></button>
+<div class="caption"><strong id="photo-title"></strong><span id="zone"></span></div><p id="photo-note"></p>
+<div class="row"><button id="previous">← 上一张</button><button id="locate">平面定位</button><button id="next">下一张 →</button></div>
+<div class="inspector"><label for="items">模型物件</label><select id="items"></select><p id="item-note"></p><div class="export-row"><button id="isolate" disabled>单独查看物件</button><button id="export-item" disabled>导出物件</button><a href="room.glb" download>全场 GLB ↓</a></div></div></aside></section>
+<section id="atlas"><div class="atlas-head"><div><h2>现场照片索引</h2><p>57 张标注估计机位和朝向，24 张特写标注拍摄主体。空间比例按照片推定。</p></div><label>筛选区域 <select id="areas"><option value="">全部区域</option></select></label></div><div id="gallery"></div></section>
+</main><dialog id="lightbox" aria-labelledby="light-title"><div class="dialogbar"><h2 id="light-title"></h2><button autofocus id="close">关闭</button></div><img id="large" src="photos/P27.jpg" alt=""></dialog>
+<dialog id="visit" aria-label="模速第三空间 · 入场漫游">
+  <div id="street-view" tabindex="0" role="region" aria-label="第一人称视角，拖动环顾，WASD 移动，方向键前进、后退和转向"></div>
+  <nav class="tourbar" aria-label="漫游视角">
+    <div class="venue">模速第三空间 <span>1/1 House</span></div>
+    <button id="again" hidden>回到门外</button><button id="overview">45° 模型 ↗</button>
+  </nav>
+  <button id="enter" autofocus>开门进入 <span aria-hidden="true">→</span></button>
+  <button id="skip" hidden>跳过镜头</button>
+  <div id="walk-ui" hidden>
+    <div class="walk-help"><strong>V2FUN</strong><span>拖动环顾 · WASD 或方向键移动</span></div>
+    <div class="steps" role="group" aria-label="移动">
+      <button data-step="KeyW" aria-label="前进">↑</button>
+      <button data-step="KeyA" aria-label="左移">←</button>
+      <button data-step="KeyS" aria-label="后退">↓</button>
+      <button data-step="KeyD" aria-label="右移">→</button>
+    </div>
+  </div>
+</dialog>
+<script src="photos.js"></script><script src="layout.js"></script><script src="vendor/three-room.min.js"></script><script src="artwork.js"></script><script src="models.js"></script><script src="prints.js"></script><script src="vip-prints.js"></script><script src="corners.js"></script><script src="fixtures.js"></script><script src="xmachine.js"></script><script src="red-jet.js"></script><script src="samples.js"></script><script src="workshop.js"></script><script src="pic6-art.js"></script><script src="pic6.js"></script><script src="details.js"></script><script src="exhibits.js"></script><script src="frontage.js"></script><script src="entry-path.js"></script><script src="visit.js"></script><script src="architecture.js"></script><script src="map-view.js"></script><script src="scene.js"></script><script src="review.js"></script></body></html>

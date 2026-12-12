@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+while read -r ref sha remote old; do
+  case "$sha" in 0000000000000000000000000000000000000000) continue;; esac
+  .githooks/check "$sha"
+done

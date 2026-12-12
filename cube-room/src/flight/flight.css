@@ -1,0 +1,81 @@
+dialog.flight {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #102337;
+}
+.flight #game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: default;
+}
+.flight .instruments {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: clamp(16px, 4vw, 42px);
+  pointer-events: none;
+  background: linear-gradient(#081529ed, transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.flight strong {
+  font-size: clamp(20px, 3vw, 30px);
+}
+.flight output {
+  color: #fcda78;
+  font-size: clamp(16px, 2.3vw, 24px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.flight p {
+  margin: 7px 0;
+  font-size: 15px;
+  text-shadow: 0 1px 4px #001;
+}
+.flight footer {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.flight button {
+  min-width: 50px;
+  min-height: 48px;
+  border: 1px solid #cceeff66;
+  border-radius: 8px;
+  background: #0b1c2ede;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+}
+.flight button:hover,
+.flight button:active {
+  background: #235477;
+}
+.flight .board {
+  background: #ffda72;
+  color: #182230;
+  padding: 0 24px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.flight .board:hover {
+  background: #ffe8a1;
+}
+.flight nav {
+  display: flex;
+  gap: 6px;
+}
+.flight nav button {
+  font-size: 21px;
+}

@@ -1,0 +1,383 @@
+:root {
+  color-scheme: dark;
+  --bg: #101817;
+  --surface: #17211f;
+  --ink: #e5e9dd;
+  --muted: #a7b6a9;
+  --line: #39453d;
+  --lime: #d4f48a;
+  --blue: #70afff;
+  --numbers: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+main {
+  max-width: 1360px;
+  margin: auto;
+  padding: 0 clamp(18px, 4.8vw, 76px) 24px;
+}
+header,
+.identity,
+.scope-top,
+.scope-bottom,
+.field-name,
+.journey-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.identity {
+  gap: 14px;
+}
+.mark {
+  display: flex;
+  height: 28px;
+  gap: 3px;
+  align-items: center;
+}
+.mark i {
+  background: var(--lime);
+  height: 8px;
+  width: 3px;
+}
+.mark i:nth-child(2),
+.mark i:nth-child(4) {
+  height: 18px;
+}
+.mark i:nth-child(3) {
+  height: 28px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+.latin {
+  font-size: 18px;
+  color: var(--muted);
+  letter-spacing: -0.03em;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: transparent;
+  min-height: 44px;
+}
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+#sound {
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: 24px;
+}
+#sound[aria-pressed="true"] {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.console {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+  margin-top: 26px;
+  gap: clamp(22px, 3vw, 48px);
+  align-items: stretch;
+}
+#scope {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3f574e;
+  background: #0a1515;
+  align-self: stretch;
+  min-height: 390px;
+}
+#radar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  aspect-ratio: 800/540;
+}
+.scope-top,
+.scope-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  z-index: 1;
+  font: 13px var(--numbers);
+  pointer-events: none;
+}
+.scope-top {
+  top: 16px;
+  color: #b4d1b8;
+}
+.scope-bottom {
+  bottom: 15px;
+  color: #c4d8ca;
+}
+.lamp {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  margin: 0 3px 1px 0;
+}
+.deck {
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+}
+.station {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 14px var(--numbers);
+  color: var(--muted);
+}
+#station-num {
+  font-size: 32px;
+  color: var(--lime);
+  line-height: 1;
+}
+.deck h2 {
+  font-size: clamp(30px, 3.2vw, 47px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-top: 12px;
+}
+#brief {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 12px 0 22px;
+}
+.field-name,
+.journey-head > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+#band-status,
+.wave-mark,
+.scope-top > span:last-child {
+  font-family: var(--numbers);
+  color: var(--lime);
+}
+#channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 9px;
+}
+.channel {
+  font: 14px var(--numbers);
+  padding: 5px;
+  white-space: nowrap;
+}
+.channel[aria-pressed="true"] {
+  background: #273629;
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.channel:disabled:not([aria-pressed="true"]) {
+  color: #9aab9d;
+}
+.receiver {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 13px;
+  flex: 1;
+}
+#response {
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 3em;
+  margin: 6px 0 14px;
+}
+.primary {
+  width: 100%;
+  background: var(--lime);
+  color: #162019;
+  border-color: var(--lime);
+  font-weight: 650;
+  padding: 12px 16px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.primary::after {
+  content: "→";
+  font: 22px var(--numbers);
+  line-height: 1;
+}
+button:hover:enabled {
+  border-color: #c2dcb8;
+}
+.primary:hover {
+  background: #e5ffac;
+}
+.journey {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.journey h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+#route {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+#route li {
+  position: relative;
+  padding: 13px 6px 4px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+#route li::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: #6d8073;
+}
+#route li.current,
+#route li.done {
+  color: var(--lime);
+}
+#route li.current::before,
+#route li.done::before {
+  background: var(--lime);
+}
+#route small {
+  font: 13px var(--numbers);
+  display: block;
+  margin-bottom: 4px;
+}
+#record,
+.keys {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.keys {
+  margin-top: 18px;
+}
+.keys span {
+  margin: 0 6px;
+}
+kbd {
+  font: 13px var(--numbers);
+  border: 1px solid var(--line);
+  padding: 1px 4px;
+}
+::selection {
+  background: var(--lime);
+  color: #141c17;
+}
+@media (max-width: 760px) {
+  header {
+    padding: 14px 0;
+  }
+  .identity {
+    gap: 8px;
+  }
+  .latin {
+    font-size: 14px;
+  }
+  .console {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 15px;
+  }
+  #scope {
+    min-height: 0;
+    aspect-ratio: 1.85;
+  }
+  .deck {
+    padding: 0;
+  }
+  .station {
+    font-size: 13px;
+  }
+  #station-num {
+    font-size: 25px;
+  }
+  .deck h2 {
+    margin-top: 5px;
+    font-size: 30px;
+  }
+  #brief {
+    margin: 7px 0 14px;
+  }
+  .receiver {
+    margin-top: 12px;
+    padding-top: 9px;
+  }
+  #response {
+    min-height: 0;
+    margin-bottom: 13px;
+  }
+  .scope-top,
+  .scope-bottom {
+    left: 10px;
+    right: 10px;
+  }
+  .scope-top {
+    top: 8px;
+  }
+  .scope-bottom {
+    bottom: 8px;
+  }
+  .journey {
+    margin-top: 18px;
+  }
+  .keys {
+    display: none;
+  }
+  #route li {
+    font-size: 13px;
+  }
+  .journey-head {
+    gap: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .latin {
+    display: none;
+  }
+}

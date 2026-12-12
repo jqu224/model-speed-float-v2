@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10222c" />
+    <title>模塑异想 · 模速第三空间</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./game.css" />
+  </head>
+  <body>
+    <main>
+      <canvas id="game" tabindex="0" aria-label="模速第三空间，第三人称探索。拖动环视，靠近模型长按 B 复制。"></canvas>
+      <button id="enter" hidden>开门进入　→</button>
+      <header>
+        <div class="identity">
+          <strong><i class="rabbit" aria-hidden="true"></i>模塑异想</strong>
+          <div class="stage"><span id="count"></span><h1 id="title"></h1></div>
+        </div>
+        <nav aria-label="游戏操作">
+          <button id="choose" hidden>选关</button>
+          <button id="sound" aria-label="音效" title="音效" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q3 4 0 8m3-11q5 7 0 14"/></svg>
+          </button>
+          <button id="retry" aria-label="重试本关" title="重试本关">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .8 6"/></svg>
+          </button>
+          <button id="help" aria-label="操作说明" title="操作说明">?</button>
+        </nav>
+      </header>
+      <details id="explore" hidden>
+        <summary>自由能力</summary>
+        <button data-action="water">注水 / 排水</button>
+        <button data-action="clone">留下分身</button>
+        <button data-action="clear">消除圆凳</button>
+        <p>到打印台复制机甲和飞机，三角岛柜后方找海鸥和小黄鸭，吧台找鱼，舞台找乌龟。</p>
+      </details>
+      <div id="feedback" role="status">
+        <div id="notice"></div>
+        <div id="hint"></div>
+      </div>
+      <div id="target" role="status" hidden>
+        <span id="prompt"></span>
+        <progress id="hold" max="1" value="0" hidden aria-label="复制进度"></progress>
+      </div>
+      <footer>
+        <strong id="form"></strong>
+        <div class="keys">
+          <span><kbd>WASD</kbd> 移动</span>
+          <span>拖动环视</span>
+          <span><kbd>空格</kbd> <span id="up-label">跳跃</span></span>
+          <span id="down-key" hidden><kbd>X</kbd> 下降</span>
+          <span><kbd>F</kbd> 互动</span>
+          <span><kbd>B</kbd> 长按复制</span>
+          <button data-code="KeyQ"><kbd>Q</kbd> 看目标</button>
+          <button data-code="KeyH"><kbd>H</kbd> 提示</button>
+        </div>
+      </footer>
+      <div id="stick" class="touch" aria-hidden="true"><i></i></div>
+      <div class="touch actions">
+        <button data-code="KeyQ">看目标</button>
+        <button data-code="KeyH">提示</button>
+        <button data-code="KeyX" id="down" hidden>下降</button>
+        <button data-code="Space" id="up">跳跃</button>
+        <button data-code="KeyB" id="copy">复制</button>
+        <button data-code="KeyF" id="act">互动</button>
+      </div>
+      <section id="loading" role="status">
+        <i class="rabbit" aria-hidden="true"></i>
+        <h2>模塑异想</h2>
+        <p id="load-message">正在载入模速第三空间…</p>
+        <button hidden id="reload">重新载入</button>
+      </section>
+    </main>
+    <dialog id="instructions" aria-labelledby="help-title">
+      <h2 id="help-title">操作说明</h2>
+      <dl>
+        <dt>探索</dt><dd class="desktop">用 WASD 移动，拖动画面环视，滚轮调节距离。</dd>
+        <dd class="touch">左手推动摇杆，右手滑动画面环视。</dd>
+        <dt>变身</dt><dd>走近并对准模型，长按 <b class="desktop">B</b><b class="touch">复制</b> 变身。短按恢复蓝兔，再次复制需要回到模型旁。</dd>
+        <dt>行动</dt><dd class="desktop">F 互动或留下分身。空格跳跃，飞行或游泳时用空格上升、X 下降。</dd>
+        <dd class="touch">轻点互动操作机关或留下分身。飞行或游泳时按住上升或下降。</dd>
+        <dt>方向</dt><dd>看目标可转向当前目标，找不到线索时可请求提示。</dd>
+      </dl>
+      <div class="dialog-actions">
+        <a id="gallery" href="./room/" target="_blank" rel="noopener">查看场馆复原 ↗</a>
+        <button data-close autofocus>继续游戏</button>
+      </div>
+    </dialog>
+    <dialog id="levels" aria-labelledby="levels-title">
+      <h2 id="levels-title">自由探索</h2>
+      <p id="ending" hidden>七关已全部完成。所有能力已解锁，选择一关重新探索。</p>
+      <div id="routes"></div>
+      <div class="dialog-actions">
+        <button data-close id="resume">继续游戏</button>
+        <button id="replay">从头开始</button>
+      </div>
+    </dialog>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+[
+  { "id": "staff-only", "coord": [0, 0, 0], "via": [] },
+  { "id": "speed-limit", "coord": [1, 0, 0], "via": [] },
+  { "id": "flood", "coord": [1, 1, 1], "via": [[1, 1, 0]] },
+  { "id": "overweight", "coord": [2, 2, 1], "via": [[2, 1, 1]] },
+  { "id": "where-am-i", "coord": [2, 2, 2], "via": [] }
+]
