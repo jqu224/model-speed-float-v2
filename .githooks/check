@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -eu
+check_tree() {
+  local tree=$1 path lower
+  while IFS= read -r -d '' path; do
+    lower=$(printf '%s' "$path" | tr '[:upper:]' '[:lower:]')
+    case "$path" in README.md|cube-room/.env.example) continue;; esac
+    case "/$lower" in
+      *.md|*.glb|*plan*|*/reference/*|*/references/*|*/docs/*|*/.env*|*/node_modules/*|*/dist/*|*.zip|*.pem|*.key|*/.npmrc|*/.ds_store)
+        echo "Blocked path: $path" >&2; exit 1;;
+    esac
+  done < <(git ls-tree -rz --name-only "$tree")
+  if git grep -IlE "$(printf '\360\237\247\240')"'|Z2xURg[A-Za-z0-9+/]{40}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|gh[pousr]_[[:alnum:]]{32}' "$tree" --; then
+    exit 1
+  fi
+}
+if [ "$1" = index ]; then
+  tree=$(git write-tree)
+  check_tree "$tree"
+else
+  revisions=$(git rev-list "$1")
+  for rev in $revisions; do check_tree "$rev"; done
+fi

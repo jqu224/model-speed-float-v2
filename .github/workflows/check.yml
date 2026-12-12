@@ -1,0 +1,23 @@
+name: Game checks
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: .githooks/check HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: cube-room
+        run: |
+          npm ci
+          npm run export:room
+          npm run build
+          npm run eval:check
+          npm test

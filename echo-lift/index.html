@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101817" />
+    <title>回声井 · 蓝兔电梯</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="scope.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="identity">
+          <span class="mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i
+          ></span>
+          <h1>回声井</h1>
+          <span class="latin" lang="en">Echo Shaft</span>
+        </div>
+        <button id="sound" aria-pressed="false">开启声音</button>
+      </header>
+      <section class="console" aria-label="声呐控制台">
+        <div id="scope">
+          <div class="scope-top">
+            <span><b class="lamp"></b> 声呐成像</span
+            ><span id="screen-id">CH 01</span>
+          </div>
+          <canvas
+            id="radar"
+            width="800"
+            height="540"
+            role="img"
+            aria-label="蓝兔的立体点云声呐图"
+          ></canvas>
+          <div class="scope-bottom">
+            <span id="subject">目标回波 · 未识别</span
+            ><span id="resolution">18–86 Hz</span>
+          </div>
+        </div>
+        <div class="deck">
+          <div class="station">
+            <span id="station-num">01</span><span>/ 05 站</span>
+          </div>
+          <h2 id="station-name">员工专用</h2>
+          <p id="brief"></p>
+          <div class="field">
+            <div class="field-name">
+              <span>接收频段</span><span id="band-status"></span>
+            </div>
+            <div id="channels" aria-label="选择频段"></div>
+          </div>
+          <div class="receiver">
+            <div class="field-name">
+              <span>回波译文</span
+              ><span class="wave-mark" aria-hidden="true">∿∿∿</span>
+            </div>
+            <p id="response" role="status"></p>
+          </div>
+          <button class="primary" id="act">发射声呐</button>
+        </div>
+      </section>
+      <section class="journey" aria-labelledby="log-title">
+        <div class="journey-head">
+          <h2 id="log-title">井道航迹</h2>
+          <span id="form">当前形态 · 人类</span>
+        </div>
+        <ol id="route"></ol>
+        <p id="record"></p>
+      </section>
+      <p class="keys">
+        <kbd>←</kbd> <kbd>→</kbd> 调频 <span>·</span> <kbd>Enter</kbd> 执行操作
+      </p>
+    </main>
+  </body>
+</html>

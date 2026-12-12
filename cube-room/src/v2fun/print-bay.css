@@ -1,0 +1,187 @@
+.cube-print {
+  --print-edge: #35434d;
+  --print-ink: #edf1f3;
+  --print-accent: #6cd7fc;
+  color-scheme: dark;
+  box-sizing: border-box;
+  inline-size: min(28rem, calc(100vi - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--print-edge);
+  border-radius: 12px;
+  background: #11191e;
+  color: var(--print-ink);
+  font:
+    400 16px/1.5 system-ui,
+    sans-serif;
+  box-shadow: 0 18px 64px #0008;
+  pointer-events: auto;
+}
+.cube-print:modal {
+  overscroll-behavior: contain;
+}
+.cube-print::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #050a0ecd;
+}
+.cube-print__body {
+  padding: clamp(16px, 5vw, 26px);
+}
+.cube-print__head,
+.cube-print__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cube-print__head h1 {
+  margin: 0;
+  color: var(--print-ink);
+  font:
+    650 25px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+.cube-print__head form {
+  margin: 0;
+}
+.cube-print button,
+.cube-print input {
+  box-sizing: border-box;
+  font: inherit;
+}
+.cube-print button {
+  cursor: pointer;
+}
+.cube-print .cube-print__close {
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--print-edge);
+  border-radius: 6px;
+  background: transparent;
+  color: #d5dfe3;
+  font-size: 25px;
+  line-height: 1;
+}
+.cube-print__screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 14px 0 20px;
+  border: 1px solid var(--print-edge);
+  border-radius: 5px;
+  background: #091116;
+}
+.cube-print__screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: static;
+  touch-action: auto;
+}
+.cube-print__source,
+.cube-print__mass {
+  position: absolute;
+  inset-block-start: 8px;
+  font-size: 14px;
+  background: #091116;
+}
+.cube-print__source {
+  inset-inline-start: 10px;
+  color: #a5b4bd;
+}
+.cube-print__mass {
+  inset-inline-end: 10px;
+  color: var(--print-accent);
+  font-variant-numeric: tabular-nums;
+}
+.cube-print__mass small {
+  font-size: inherit;
+}
+.cube-print__scan {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: 14%;
+  border-block-end: 1px solid var(--print-accent);
+  background: linear-gradient(transparent, #68d9ff30);
+  pointer-events: none;
+}
+.cube-print--busy .cube-print__scan {
+  display: block;
+  animation: cube-print-pass 1s linear 3;
+}
+@keyframes cube-print-pass {
+  from {
+    top: -14%;
+  }
+  to {
+    top: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube-print--busy .cube-print__scan {
+    display: none;
+  }
+}
+.cube-print__form {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.cube-print__form label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.cube-print__form input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #55636e;
+  border-radius: 5px;
+  color: var(--print-ink);
+  background: #0a1014;
+}
+.cube-print__form p,
+.cube-print__status {
+  color: #b4c1c7;
+  font-size: 14px;
+}
+.cube-print__form p {
+  margin: 0;
+}
+.cube-print__actions {
+  padding-block-start: 12px;
+}
+.cube-print .cube-print__submit {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--print-accent);
+  border-radius: 5px;
+  background: var(--print-accent);
+  color: #09141b;
+  font-weight: 650;
+}
+.cube-print .cube-print__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.cube-print button:focus-visible,
+.cube-print input:focus-visible {
+  outline: 2px solid var(--print-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .cube-print .cube-print__close:hover {
+    background: #263138;
+  }
+  .cube-print .cube-print__submit:enabled:hover {
+    background: #a3e9ff;
+  }
+}

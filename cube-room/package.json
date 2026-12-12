@@ -1,0 +1,30 @@
+{
+  "name": "cube-room",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "export:room": "node export-room.mjs",
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "eval:check": "node evals/run.mjs --check",
+    "eval": "node evals/run.mjs",
+    "eval:smoke": "node evals/run.mjs --suite smoke",
+    "eval:regression": "node evals/run.mjs --suite regression"
+  },
+  "dependencies": {
+    "@remotion/player": "4.0.549",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

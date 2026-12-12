@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>模塑异想</title>
+    <script>
+      const game = new URL('./cube-room/dist/index.html', location.href)
+      game.search = location.search
+      game.hash = location.hash
+      location.replace(game)
+    </script>
+  </head>
+  <body>
+    <a href="./cube-room/dist/index.html">进入《模塑异想》</a>
+    <a href="./room-review/index.html">查看模速第三空间复原模型</a>
+  </body>
+</html>

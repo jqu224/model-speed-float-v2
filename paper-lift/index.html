@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f0e4" />
+    <title>纸间电梯 · 蓝兔折纸解谜</title>
+    <link rel="stylesheet" href="./paper.css" />
+    <script defer src="./scene.js"></script>
+    <script defer src="./game.js"></script>
+  </head>
+  <body>
+    <div class="book">
+      <header>
+        <div class="brand">
+          <span class="bird" aria-hidden="true"></span>
+          <h1>纸间电梯</h1>
+        </div>
+        <p>蓝兔折纸解谜</p>
+      </header>
+      <main>
+        <section class="picture" aria-label="互动纸雕场景">
+          <div class="frame">
+            <canvas
+              id="scene"
+              width="900"
+              height="600"
+              role="img"
+              aria-label="纸山之间的立体电梯，蓝色纸兔坐在书桌旁"
+            ></canvas>
+          </div>
+          <div class="caption">
+            <span id="plate"></span><span id="route"></span>
+          </div>
+        </section>
+        <section class="page" aria-labelledby="title">
+          <div class="station-line">
+            <span id="number"></span><span id="fold-count"></span>
+          </div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="puzzle"></p>
+          <div id="actions" aria-label="选择折法"></div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+      <footer>
+        <ol id="stops" aria-label="五站行程"></ol>
+        <span class="keys">数字键 1–3 选折法</span>
+      </footer>
+    </div>
+  </body>
+</html>
